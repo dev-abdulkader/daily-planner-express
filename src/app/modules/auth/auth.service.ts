@@ -7,12 +7,10 @@ import { jwtHelpers } from '../../../helpars/jwtHelpers';
 import ApiError from '../../../errors/ApiErrors';
 import axios from 'axios';
 
-import User from '../User/user.model';
+import User from '../user/user.model';
 import { verify } from 'crypto';
 import formatPhoneNumber from '../../../helpars/phoneHelper';
 import { UserStatus } from '../../../constants';
-
-
 
 const loginUser = async (payload: {
   email: string;
@@ -22,8 +20,6 @@ const loginUser = async (payload: {
   refreshToken: string;
   user: any;
 }> => {
-  
-
   // Check if user exists by phone
   const user = await User.findOne({ email: payload.email });
 
@@ -39,8 +35,6 @@ const loginUser = async (payload: {
       'ভুল পাসওয়ার্ড প্রবেশ করা হয়েছে'
     );
   }
-
- 
 
   // Create JWT payload
   const jwtPayload = {
@@ -73,6 +67,5 @@ const loginUser = async (payload: {
 };
 
 export const AuthServices = {
-  
   loginUser,
 };

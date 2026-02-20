@@ -1,5 +1,5 @@
 import cron from 'node-cron';
-import User from '../app/modules/User/user.model';
+import User from '../app/modules/user/user.model';
 
 const handleExpiredUsers = async () => {
   try {
@@ -21,16 +21,17 @@ const handleExpiredUsers = async () => {
           $set: {
             otp: null,
             otpExpiry: null,
-            otpToken: null, 
+            otpToken: null,
           },
         }
       );
 
-      console.log(`Nullified OTPs and redirectLinks for ${userIds.length} users.`);
+      console.log(
+        `Nullified OTPs and redirectLinks for ${userIds.length} users.`
+      );
     } else {
       console.log('No expired OTPs found to nullify.');
     }
-
   } catch (error) {
     console.error('Error handling expired OTPs:', error);
   }

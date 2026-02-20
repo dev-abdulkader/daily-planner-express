@@ -1,7 +1,5 @@
-
-
 import bcrypt from 'bcryptjs';
-import User from '../modules/User/user.model';
+import User from '../modules/user/user.model';
 
 export const initiateSuperAdmin = async () => {
   const payload = {
